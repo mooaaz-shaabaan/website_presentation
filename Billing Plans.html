@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة خطط سلة | سلة بلس vs سلة برو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: "#00b361";
+            --secondary: "#004b2a";
+            --accent: "#ffd166";
+            --light: "#f8f9fa";
+            --border: "#e9ecef";
+            --text: "#2d3748";
+            --text-light: "#718096";
+            --white: "#ffffff";
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f3f7 100%);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .header p {
+            font-size: 1.4em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .header-subtitle {
+            font-size: 1.1em;
+            opacity: 0.85;
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* ===== COMPARISON SECTION ===== */
+        .comparison-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 60px;
+        }
+
+        /* ===== PRICING CARDS ===== */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 179, 97, 0.2);
+            border-color: #00b361;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #00b361;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+
+        /* Badge */
+        .plan-badge {
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-badge.featured {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+        }
+
+        /* Plan Header */
+        .plan-header {
+            padding: 40px 30px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .plan-name {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing-box {
+            padding: 30px;
+            background: white;
+            text-align: center;
+        }
+
+        .price-label {
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-amount {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: #00b361;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .price-currency {
+            font-size: 0.4em;
+            margin-right: 10px;
+        }
+
+        .price-period {
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 179, 97, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 179, 97, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: var(--light);
+            color: #00b361;
+            border: 2px solid #00b361;
+        }
+
+        .cta-button.secondary:hover {
+            background: #00b361;
+            color: white;
+        }
+
+        /* Features List */
+        .features-list {
+            padding: 30px;
+            border-top: 2px solid var(--border);
+        }
+
+        .features-title {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-item {
+            padding: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95em;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #00b361;
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.8em;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-text {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== COMPARISON TABLE ===== */
+        .table-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .table-title {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.1em;
+            border: none;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+            font-size: 0.95em;
+        }
+
+        tr:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            width: 40%;
+            color: var(--text);
+        }
+
+        .checkmark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #00b361;
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .times {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #e9ecef;
+            color: #999;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* ===== BENEFITS SECTION ===== */
+        .benefits-section {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .benefits-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .benefit-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .benefit-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .benefit-text {
+            font-size: 0.95em;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            margin-top: 80px;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05em;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #00b361 0%, #00d975 100%);
+            color: white;
+        }
+
+        .faq-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 25px 30px;
+            max-height: 500px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 80px;
+            border-top: 3px solid #00b361;
+        }
+
+        .footer p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .pricing-card.featured {
+                transform: scale(1.02);
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 50px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .pricing-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-15px);
+            }
+
+            .price-amount {
+                font-size: 2.5em;
+            }
+
+            .table-section {
+                padding: 20px;
+                overflow-x: auto;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.85em;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="header-content">
+        <h1>مقارنة خطط سلة</h1>
+        <p>اختر الخطة المناسبة لنمو متجرك</p>
+        <p class="header-subtitle">اقارن بين سلة بلس وسلة برو واختر ما يناسب احتياجاتك</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- ===== PRICING CARDS ===== -->
+    <section class="comparison-section">
+        <div class="section-title">الخطط المتاحة</div>
+
+        <div class="pricing-container">
+            <!-- SALLA PLUS -->
+            <div class="pricing-card">
+                <div class="plan-badge">سلة بلس</div>
+                
+                <div class="plan-header">
+                    <div class="plan-name">سلة بلس</div>
+                    <p class="plan-description">الأمثل لانطلاقة الأفراد والأسر المنتجة</p>
+                </div>
+
+                <div class="pricing-box">
+                    <div class="price-label">السعر يبدأ من</div>
+                    <div class="price-amount">
+                        <span class="price-currency">ر.س</span>99
+                    </div>
+                    <div class="price-period">شهريًا</div>
+                    <button class="cta-button secondary">ابدأ الآن</button>
+                </div>
+
+                <div class="features-list">
+                    <span class="features-title">المزايا الرئيسية:</span>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">تفعيل طرق الدفع الإلكترونية</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">تطبيق سلة بوينت مجانًا</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">إضافة كل أنواع المنتجات</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">أدوات تسويق متعددة</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">محفظة العميل</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">شحن ببوليصات مخفضة</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">قنوات بيع متعددة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALLA PRO -->
+            <div class="pricing-card featured">
+                <div class="plan-badge featured">⭐ اختيار التجار</div>
+                
+                <div class="plan-header">
+                    <div class="plan-name">سلة برو</div>
+                    <p class="plan-description">اختيار التجار - الأفضل لتقدُّم المنشآت الصغيرة والمتوسطة</p>
+                </div>
+
+                <div class="pricing-box">
+                    <div class="price-label">السعر يبدأ من</div>
+                    <div class="price-amount">
+                        <span class="price-currency">ر.س</span>299
+                    </div>
+                    <div class="price-period">شهريًا</div>
+                    <button class="cta-button">ابدأ الآن</button>
+                </div>
+
+                <div class="features-list">
+                    <span class="features-title">جميع مزايا بلس، بالإضافة إلى:</span>
+                    
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">دعم ضريبة القيمة المضافة</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">الربط مع هيئة الزكاة والضريبة والجمارك</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">إضافة حسابات الموظفين وإدارتها</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">الربط بتطبيقات محاسبة ومالية</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">تخصيص تصميم المتجر عبر CSS و JS</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">بناء ثيم خاص عبر Salla Twilight</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">أدوات تسويق متقدمة</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">تقارير متقدمة وتحليلات شاملة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DETAILED COMPARISON TABLE ===== -->
+    <section class="comparison-section">
+        <div class="table-section">
+            <h2 class="table-title">جدول المقارنة الشامل</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 30px; font-size: 1em;">مقارنة تفصيلية شاملة لجميع الميزات والخصائص</p>
+            
+            <!-- المميزات العامة -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">📋 المميزات العامة</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>عدد لا محدود من المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عدد لا محدود من الطلبات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>بوليصات شحن سلة المُخفضة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة كل أنواع المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تفعيل الدفع الإلكتروني</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إعلانات سلة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحسين ظهور المتجر (SEO)</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عرض واحتساب ضريبة القيمة المضافة</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- طرق الدفع -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">💳 طرق الدفع والمدفوعات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>التحويل البنكي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>نظام المدفوعات الفورية عبر سريع</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عند الاستلام</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر مدى</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر البطاقة الائتمانية (Visa و MasterCard)</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر PayPal</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر Apple Pay</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر STC Pay</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع عبر Google Pay</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الدفع بالتقسيط عبر تابي وتمارا</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>مكافأة الراجحي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>زر الشراء السريع</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إرسال رابط الدفع للعميل</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حاسبة رسوم المدفوعات الإلكترونية</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إتاحة الدفع عبر +33 عملة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>نظام الحماية من الاحتيال</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>ضريبة القيمة المضافة</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعيين قيود الدفع</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- إدارة المنتجات -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">📦 إدارة المنتجات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>إضافة خيارات متعددة للمنتج الواحد</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تصنيفات المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعديل الكميات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة المخزون</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عرض مرات الشراء</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عرض المنتجات التي نفدت في نهاية الصفحة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عرض منتجات قد تعجبك في صفحة المنتج</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إظهار العروض الخاصة أسفل المنتج</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>وسوم المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>ترتيب المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>توليد تحسينات SEO عبر الذكاء الاصطناعي *</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة حقول مخصصة للمنتج</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة خيارات التصفية الظاهرة للعميل</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>قيود المنتج</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- إدارة الطلبات -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">📮 إدارة الطلبات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>استقبال الطلبات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحديث حالة الطلب</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>طباعة فاتورة الطلب (عربي وإنجليزي)</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>طباعة ملخص الطلب</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إنشاء طلب يدوي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعديل الطلب</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعيين أوقات استقبال الطلبات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعيين الحد اليومي للطلبات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص حالات الطلب</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة الحجوزات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تتبع الطلب عبر Apple Wallet</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة مجموعة طلبات كدفعة واحدة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تصدير الطلبات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة طلبات الاسترجاع</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إرسال المحتوى الرقمي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إرسال رابط التقييم للعميل</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تكرار الطلب</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة تعليق على الطلب</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة خيارات الطلب</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة حقول مخصصة للطلبات</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- التسويق والعروض -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">📢 التسويق والعروض</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>كوبونات التخفيض</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>التسويق مع المؤثرين</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>السلات المتروكة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>العروض الخاصة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عروض السلة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>محفظة العميل *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عروض الكاش باك</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إنشاء مجموعة كوبونات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>كوبونات محلي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حملات تسويقية عبر الرسائل والإشعارات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>مدونة المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الطلب المباشر *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الجدول الزمني للتسويق</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>شريط إعلاني أعلى المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>التسويق بالعمولة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>نظام ولاء العملاء *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>كوبونات تسويقية متقدمة</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>صفحات هبوط المنتج</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>عروض البنك</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- الشحن والتوصيل -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">🚚 الشحن والتوصيل</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>بوليصات شحن سلة المُخفضة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الشحن عبر سمسا والبريد السعودي والمزيد</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الشحن الاقتصادي عبر مندوبي وريدبوكس</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إتاحة الشحن المجاني</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>مستويات تسعير البوليصات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص تسعيرة الشحن</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حاسبة تكلفة الشحن</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>بوابة الجودة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>ربط خاص بـ 190+ شركة شحن</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعيين شروط الدفع عند الاستلام</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>زيادة عدد الفروع *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إتاحة الاستلام من الفرع</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>قيود الشحن والتوصيل</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- التصميم والثيم -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">🎨 التصميم والثيم</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>اختيار ثيم المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص ثيم المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إنشاء نسخ متعددة من الثيم</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>جدولة نشر النسخ</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حماية محتوى المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص عبر CSS و JS</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>بناء ثيم خاص عبر Salla Twilight</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- الدومين والأمان -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">🔒 الدومين والأمان</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>دومين سلة الافتراضي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>شهادة SSL مجانية</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حجز دومين خاص</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>نقل أو ربط دومين من طرف ثالث</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة إعدادات DNS</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- التحليلات والتقارير -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">📊 التحليلات والتقارير</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ملخص أداء المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحليلات الأرباح</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تقرير تكاليف وأرباح الشحن</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحليلات المبيعات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحليلات العملاء</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تحليلات الزيارات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>أداء المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تقارير المبيعات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تقارير المنتجات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تقارير نظام الولاء</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تخصيص حالات الطلبات في التقارير</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- إدارة العملاء -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">👥 إدارة العملاء</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>فرز العملاء</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>حظر العميل</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة عميل جديد</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تعديل معلومات العميل</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>استيراد العملاء</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>كشف العملاء غير الجادين</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>تصنيف العملاء إلى مجموعات</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إدارة مجموعة عملاء كدفعة واحدة</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- الفوترة والمحاسبة -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">💼 الفوترة والمحاسبة</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>إضافة وسحب رصيد المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>سجل المدفوعات الإلكترونية</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إعدادات الفوترة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الربط بهيئة الزكاة والضريبة والجمارك</td>
+                        <td style="text-align: center;"><span class="times">✕</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- القنوات والمنصات الأخرى -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">🌐 القنوات والمنصات الأخرى</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>منصة محلي</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>صانع التطبيقات *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>سوق الجملة</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- المزايا الإضافية -->
+            <h3 style="background: linear-gradient(135deg, #00b361 0%, #00d975 100%); color: white; padding: 15px; margin: 20px 0 15px 0; border-radius: 8px; font-size: 1.1em;">⭐ المزايا الإضافية</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الميزة</th>
+                        <th style="text-align: center;">الباقة الأولى</th>
+                        <th style="text-align: center;">الباقة الثانية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الأسئلة والتقييمات</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إضافة صور في تقييم المنتج</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>نظام التذاكر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>إتاحة 40 لغة في المتجر</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الترجمة الفورية *</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>الصفحات التعريفية</td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                        <td style="text-align: center;"><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="text-align: center; color: var(--text-light); margin-top: 30px; font-size: 0.95em;">* المزايا المميزة بـ (*) قد تتضمن رسوم إضافية</p>
+        </div>
+    </section>
+
+    <!-- ===== BENEFITS SECTION ===== -->
+    <section class="benefits-section">
+        <h2 class="benefits-title">لماذا تختار سلة؟</h2>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚀</div>
+                <h3 class="benefit-title">بدء سريع</h3>
+                <p class="benefit-text">انطلق بمتجرك الإلكتروني في دقائق معدودة بدون تعقيدات تقنية</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3 class="benefit-title">أسعار منخفضة</h3>
+                <p class="benefit-text">بأسعار تنافسية جداً مع ميزات قوية وشاملة لنمو متجرك</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <h3 class="benefit-title">متوافق مع الهاتف</h3>
+                <p class="benefit-text">متجرك سيكون محسّناً بشكل تام على جميع الأجهزة الذكية</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🔒</div>
+                <h3 class="benefit-title">آمان عالي</h3>
+                <p class="benefit-text">حماية كاملة لبيانات متجرك وعملائك بأعلى معايير الأمان</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🌍</div>
+                <h3 class="benefit-title">دعم محلي</h3>
+                <p class="benefit-text">دعم فني متخصص باللغة العربية متاح لمساعدتك دائماً</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <h3 class="benefit-title">تحليلات ذكية</h3>
+                <p class="benefit-text">تقارير شاملة لمعرفة أداء متجرك واتخاذ قرارات أفضل</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq-section">
+        <div class="section-title">الأسئلة الشائعة</div>
+
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <span>ما الفرق الرئيسي بين سلة بلس وسلة برو؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    سلة بلس موجهة للأفراد والأسر المنتجة وتوفر الأساسيات اللازمة للبدء، بينما سلة برو مصممة للمنشآت الصغيرة والمتوسطة وتتضمن ميزات متقدمة مثل إدارة الموظفين والربط مع الجهات الحكومية والتحليلات المتقدمة.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل يمكنني الترقية من سلة بلس إلى سلة برو؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    نعم، يمكنك الترقية من سلة بلس إلى سلة برو في أي وقت. جميع بيانات متجرك ستنتقل تلقائياً مع الاحتفاظ بكل شيء كما هو، وستتمتع فوراً بجميع المميزات الإضافية.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل هناك عقود طويلة الأجل؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    لا، الاشتراكات شهرية وبدون عقود طويلة الأجل. يمكنك الإلغاء في أي وقت بدون رسوم إضافية. لكن يُفضل البقاء معنا للاستفادة من المميزات المستمرة والتحسينات.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل هناك فترة تجريبية مجانية؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    نعم، سلة توفر فترة تجريبية مجانية للبدء بدون الحاجة لإدخال بيانات الدفع. استمتع بجميع الميزات الأساسية بدون تكلفة قبل الاشتراك الفعلي.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>هل تتضمن الخطط دعماً فنياً؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    نعم، جميع الخطط تتضمن دعماً فنياً متخصصاً باللغة العربية. يمكنك التواصل مع فريق الدعم عبر البريد الإلكتروني أو الدردشة للإجابة على أي استفسارات.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>ما هي رسوم إضافية قد أحتاجها؟</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    بالإضافة إلى اشتراك سلة، قد تحتاج لتكاليف إضافية مثل: بوابات الدفع (تحسب عمولة بنسبة من المبيعات)، وشحن المنتجات. لكن جميع ميزات البناء والتصميم مضمنة في الخطة.
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+<script>
+    // FAQ Toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            faqItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
